@@ -1,0 +1,18 @@
+[project]
+name = "projeto-ebac-back-end-13"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "João",email = "joaovdasilva.dev@gmail.com"}
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.165.2,<0.166.0)",
+    "uvicorn (>=0.56.0,<0.57.0)",
+    "pydantic (>=2.14.4,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
