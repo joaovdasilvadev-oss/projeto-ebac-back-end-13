@@ -1,4 +1,4 @@
-name: Testes Python
+name: Testes Python e Docker
 
 on:
   push:
@@ -26,3 +26,23 @@ jobs:
 
       - name: Executar testes
         run: poetry run pytest
+
+      - name: Construir imagem Docker
+        run: docker build -t fastapi-app:latest .
+
+      - name: Executar e validar container
+        run: |
+          docker run -d --name fastapi-app-test -p 8000:8000 fastapi-app:latest
+
+          for i in {1..10}; do
+            if curl --fail --silent http://localhost:8000/docs > /dev/null; then
+              echo "Container executado com sucesso!"
+              docker rm -f fastapi-app-test
+              exit 0
+            fi
+            sleep 3
+          done
+
+          docker logs fastapi-app-test
+          docker rm -f fastapi-app-test
+          exit 1
